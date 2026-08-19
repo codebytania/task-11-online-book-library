@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Online Book Library</title>
+
+    <link rel="stylesheet" href="index.css" />
+  </head>
+
+  <body>
+    <!-- Header -->
+
+    <header class="header">
+      <div class="logo">📚 Book Library</div>
+
+      <nav>
+        <button id="themeBtn">🌙</button>
+        <button id="addBookBtn">➕ Add Book</button>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+
+    <section class="hero">
+      <h1>Discover Your Next Favorite Book</h1>
+
+      <p>Browse, search and manage your personal book collection.</p>
+    </section>
+
+    <!-- Controls -->
+
+    <section class="controls">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="🔎 Search books or authors..."
+      />
+
+      <select id="categoryFilter">
+        <option value="All">All Categories</option>
+
+        <option value="Fiction">Fiction</option>
+
+        <option value="Science">Science</option>
+
+        <option value="Technology">Technology</option>
+
+        <option value="Business">Business</option>
+
+        <option value="Self Help">Self Help</option>
+      </select>
+
+      <select id="statusFilter">
+        <option value="All">All Books</option>
+
+        <option value="Available">Available</option>
+
+        <option value="Borrowed">Borrowed</option>
+      </select>
+    </section>
+
+    <!-- Statistics -->
+
+    <section class="stats">
+      <div class="stat-card">
+        <span>📚</span>
+        <h3 id="totalBooks">0</h3>
+        <p>Total Books</p>
+      </div>
+
+      <div class="stat-card">
+        <span>✅</span>
+        <h3 id="availableBooks">0</h3>
+        <p>Available</p>
+      </div>
+
+      <div class="stat-card">
+        <span>📖</span>
+        <h3 id="borrowedBooks">0</h3>
+        <p>Borrowed</p>
+      </div>
+
+      <div class="stat-card">
+        <span>❤️</span>
+        <h3 id="favoriteBooks">0</h3>
+        <p>Favorites</p>
+      </div>
+    </section>
+
+    <!-- Books -->
+
+    <main class="books-container" id="booksContainer"></main>
+
+    <div id="emptyMessage" class="empty-message">No books found.</div>
+
+    <!-- Add Book Modal -->
+
+    <div class="modal" id="bookModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>➕ Add New Book</h2>
+
+          <button id="closeModal">✕</button>
+        </div>
+
+        <form id="bookForm">
+          <input type="text" id="bookTitle" placeholder="Book Title" required />
+
+          <input
+            type="text"
+            id="bookAuthor"
+            placeholder="Author Name"
+            required
+          />
+
+          <select id="bookCategory" required>
+            <option value="">Select Category</option>
+
+            <option value="Fiction">Fiction</option>
+
+            <option value="Science">Science</option>
+
+            <option value="Technology">Technology</option>
+
+            <option value="Business">Business</option>
+
+            <option value="Self Help">Self Help</option>
+          </select>
+
+          <input
+            type="number"
+            id="bookYear"
+            placeholder="Publication Year"
+            min="1000"
+            max="2100"
+            required
+          />
+
+          <input
+            type="url"
+            id="bookImage"
+            placeholder="Book Image URL"
+            required
+          />
+
+          <button type="submit">Add Book</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast -->
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
